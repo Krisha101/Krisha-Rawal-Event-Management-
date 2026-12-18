@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Evera Events – Design &amp; Event Management</title>
+<meta name="claude:search" content="Website for an event management company. Visitors browse a filterable portfolio of event designs (weddings, corporate, birthdays, concerts) and send enquiries through a form. Enquiries are saved in one place and the owner sees them in an inbox. Looks like an elegant agency portfolio site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#faf7f2;--surface:#fff;--text:#1f1b24;--muted:#6b6573;--accent:#8a3ffc;--accent2:#e2557a;--line:#e8e2d9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141218;--surface:#1e1b24;--text:#f3eff8;--muted:#a49cb0;--accent:#b98cff;--accent2:#ff7d9c;--line:#322d3b}}
+:root[data-theme="dark"]{--bg:#141218;--surface:#1e1b24;--text:#f3eff8;--muted:#a49cb0;--accent:#b98cff;--accent2:#ff7d9c;--line:#322d3b}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Georgia,'Times New Roman',serif}
+h1,h2,h3,nav,button,label,.tag{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+a{color:inherit}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{font-weight:700;letter-spacing:.04em;font-family:system-ui,sans-serif}
+.logo span{color:var(--accent2)}
+nav a{margin-left:20px;text-decoration:none;font-size:14px;color:var(--muted)}
+nav a:hover{color:var(--text)}
+.hero{padding:12vh 5vw 9vh;max-width:900px}
+.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.1;margin:0 0 18px;font-weight:700}
+.hero h1 em{font-family:Georgia,serif;color:var(--accent2)}
+.hero p{font-size:19px;color:var(--muted);max-width:560px}
+.btn{display:inline-block;padding:12px 24px;border:0;border-radius:99px;background:var(--accent);color:#fff;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--text);border:1px solid var(--line);margin-left:8px}
+section{padding:7vh 5vw;max-width:1200px;margin:0 auto}
+h2{font-size:30px;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 24px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-size:14px}
+.filters button.on{background:var(--text);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--line);cursor:pointer;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.art{height:190px;display:flex;align-items:flex-end;padding:14px;color:#fff}
+.tag{font-size:12px;background:rgba(0,0,0,.35);padding:3px 10px;border-radius:99px}
+.card .info{padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:18px}
+.card p{margin:0;font-size:14px;color:var(--muted)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal.open{display:flex}
+.modal .box{background:var(--surface);border-radius:18px;max-width:520px;width:100%;overflow:hidden}
+.modal .art{height:240px}
+.modal .body{padding:20px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.svc{padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.svc h3{margin:0 0 6px;font-size:17px}.svc p{margin:0;color:var(--muted);font-size:14px}
+form{display:grid;gap:14px;max-width:560px}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.msg{font-family:system-ui,sans-serif;font-size:14px;min-height:20px}
+.inbox{margin-top:48px;border-top:1px solid var(--line);padding-top:28px}
+.row{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:10px;font-size:14px}
+.row b{font-family:system-ui,sans-serif}
+.row small{color:var(--muted);display:block}
+.row button{float:right;border:0;background:none;color:var(--accent2);cursor:pointer}
+footer{text-align:center;padding:40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){nav a{margin-left:12px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo">EVERA<span>.</span>EVENTS</div>
+<nav><a href="#work">Our work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav></header>
+
+<div class="hero">
+<h1>We design events people <em>remember</em>.</h1>
+<p>From intimate weddings to large corporate launches, we plan, style and run every detail so you can enjoy the day.</p>
+<a class="btn" href="#contact">Plan your event</a><a class="btn alt" href="#work">See our designs</a>
+</div>
+
+<section id="work">
+<h2>Our designs</h2>
+<p class="sub">A selection of recent events. Tap any card for details.</p>
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="services">
+<h2>What we do</h2><p class="sub">One team for the whole event.</p>
+<div class="services">
+<div class="svc"><h3>Concept &amp; design</h3><p>Themes, mood boards, stage and décor.</p></div>
+<div class="svc"><h3>Planning</h3><p>Budgets, vendors, timelines, guest lists.</p></div>
+<div class="svc"><h3>On-the-day</h3><p>Coordination, setup and live management.</p></div>
+<div class="svc"><h3>Entertainment</h3><p>Music, hosts, lighting and sound.</p></div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Ask us anything</h2>
+<p class="sub">Tell us about your event and we will reply soon.</p>
+<form id="f">
+<label>Name<input name="name" required maxlength="80"></label>
+<label>Email or phone<input name="contact" required maxlength="80"></label>
+<label>Event type<select name="type"><option>Wedding</option><option>Corporate</option><option>Birthday</option><option>Concert</option><option>Other</option></select></label>
+<label>Event date (optional)<input type="date" name="date"></label>
+<label>Your question or details<textarea name="question" rows="4" required maxlength="1500"></textarea></label>
+<button class="btn" type="submit">Send enquiry</button>
+<div class="msg" id="msg" role="status"></div>
+</form>
+
+<div class="inbox" id="inbox" hidden>
+<h2>Enquiries inbox</h2><p class="sub">Only you (the site owner) can see this. All questions are stored here.</p>
+<div id="list"></div>
+</div>
+</section>
+
+<footer>© 2026 Evera Events · hello@evera.example</footer>
+
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+
+<script>
+const WORKS=[
+{t:"Garden Vows",c:"Wedding",d:"A 200-guest garden wedding with floral arches and warm lantern lighting.",g:["#f6a6b8","#8a3ffc"]},
+{t:"Velvet Evening",c:"Wedding",d:"An indoor black-tie reception in deep burgundy and gold.",g:["#7b2d45","#e2b04a"]},
+{t:"Summit 2026",c:"Corporate",d:"A two-day product summit with a custom stage and live demo zones.",g:["#1d4e89","#00b4d8"]},
+{t:"Annual Gala",c:"Corporate",d:"A charity gala dinner for 400 guests with an auction.",g:["#222","#c9a227"]},
+{t:"Neon Sweet 16",c:"Birthday",d:"A neon-lit party with a dance floor and photo booth.",g:["#ff4ecd","#5b2bff"]},
+{t:"Little Explorer",c:"Birthday",d:"A kids' adventure theme with tents, games and a treasure hunt.",g:["#7bc67e","#f2c14e"]},
+{t:"Sunset Live",c:"Concert",d:"An open-air music night with stage, sound and lighting design.",g:["#ff7e5f","#6a1b9a"]},
+{t:"Indie Warehouse",c:"Concert",d:"A raw warehouse gig with LED walls and a pop-up bar.",g:["#0f2027","#2c9d8f"]}];
+const cats=["All",...new Set(WORKS.map(w=>w.c))];let cur="All";
+const art=w=>`background:linear-gradient(135deg,${w.g[0]},${w.g[1]})`;
+function draw(){
+ const fl=document.getElementById("filters");fl.textContent="";
+ cats.forEach(c=>{const b=document.createElement("button");b.textContent=c;if(c===cur)b.className="on";b.onclick=()=>{cur=c;draw()};fl.appendChild(b)});
+ const g=document.getElementById("grid");g.textContent="";
+ WORKS.filter(w=>cur==="All"||w.c===cur).forEach(w=>{
+  const el=document.createElement("div");el.className="card";
+  el.innerHTML=`<div class="art" style="${art(w)}"><span class="tag"></span></div><div class="info"><h3></h3><p></p></div>`;
+  el.querySelector(".tag").textContent=w.c;el.querySelector("h3").textContent=w.t;el.querySelector("p").textContent=w.d;
+  el.onclick=()=>openM(w);g.appendChild(el)});
+}
+function openM(w){
+ const m=document.getElementById("mbox");
+ m.innerHTML=`<div class="art" style="${art(w)}"><span class="tag"></span></div><div class="body"><h3></h3><p></p><a class="btn" href="#contact">Plan something like this</a></div>`;
+ m.querySelector(".tag").textContent=w.c;m.querySelector("h3").textContent=w.t;m.querySelector("p").textContent=w.d;
+ m.querySelector("a").onclick=closeM;document.getElementById("modal").classList.add("open");
+}
+function closeM(){document.getElementById("modal").classList.remove("open")}
+document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")closeM()};
+draw();
+
+let db=null,isOwner=false;const msg=document.getElementById("msg");
+(async()=>{
+ try{db=await claude.use("db")}catch(e){db=null}
+ try{const u=await claude.use("user");isOwner=u?await u.canEdit():false}catch(e){}
+ if(db&&isOwner)loadInbox();
+})();
+function loadInbox(){
+ document.getElementById("inbox").hidden=false;
+ const list=document.getElementById("list");
+ db.collection("enquiries").onSnapshot(s=>{
+  list.textContent="";
+  const all=[];s.docs.forEach(d=>(d.data().entries||[]).forEach(x=>all.push(x)));
+  all.sort((a,b)=>(b.at||0)-(a.at||0));
+  if(!all.length){list.textContent="No enquiries yet.";return}
+  all.forEach(x=>{const r=document.createElement("div");r.className="row";
+   const h=document.createElement("b");h.textContent=`${x.name} · ${x.type}`;
+   const s1=document.createElement("small");s1.textContent=`${x.contact}${x.date?" · event on "+x.date:""} · ${new Date(x.at).toLocaleString()}`;
+   const p=document.createElement("div");p.textContent=x.question;
+   r.append(h,s1,p);list.appendChild(r)});
+ },()=>{list.textContent="Could not load enquiries."});
+}
+document.getElementById("f").addEventListener("submit",async e=>{
+ e.preventDefault();const f=e.target;
+ const data={name:f.name.value.trim(),contact:f.contact.value.trim(),type:f.type.value,date:f.date.value,question:f.question.value.trim(),at:Date.now()};
+ if(!db){msg.textContent="Sorry, enquiries can’t be saved right now. Please email hello@evera.example.";return}
+ try{
+  const me=await (await claude.use("user")).id();
+  const ref=db.doc("enquiries/"+me);let entries=[];
+  try{const cur=await ref.get();if(cur.exists)entries=cur.data().entries||[]}catch(e){}
+  await ref.set({entries:[...entries,data]});
+  f.reset();msg.textContent="Thank you! Your enquiry has been received.";
+ }catch(err){msg.textContent="Couldn’t send that. Please try again or email hello@evera.example."}
+});
+</script>
+</body>
+</html>
